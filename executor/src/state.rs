@@ -1,4 +1,5 @@
 use crate::action::Action;
+use crate::assembler::Assembler;
 
 #[derive(Default, Copy, Clone)]
 pub(crate) struct State {
@@ -14,7 +15,7 @@ impl State {
     pub(crate) fn be_fast(&mut self) {
         self.is_fast = !self.is_fast;
     }
-
+    #[allow(dead_code)]
     pub(crate) fn assemble(&self, cmd: char) -> Vec<Action> {
         match cmd {
             'M' => self.move_assemble(),
@@ -57,5 +58,27 @@ impl State {
             Action::TurnRight
         });
         actions
+    }
+}
+
+impl Assembler for State {
+    fn be_reverse(&mut self) {
+        self.be_reverse();
+    }
+
+    fn be_fast(&mut self) {
+        self.be_fast();
+    }
+
+    fn move_assemble(&self) -> Vec<Action> {
+        self.move_assemble()
+    }
+
+    fn turn_left_assemble(&self) -> Vec<Action> {
+        self.turn_left_assemble()
+    }
+
+    fn turn_right_assemble(&self) -> Vec<Action> {
+        self.turn_right_assemble()
     }
 }
