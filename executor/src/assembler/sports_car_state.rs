@@ -47,9 +47,33 @@ impl Assembler for SportsCarState {
     }
 
     fn turn_right_assemble(&self) -> Vec<Action> {
-        todo!()
+        let mut actions = Vec::new();
+        //FB状态
+        if self.is_fast && self.is_reverse {
+            actions.push(Action::Forward(-1));
+            actions.push(Action::TurnLeft);
+            actions.push(Action::Forward(-1));
+        }
+        //F状态
+        else if self.is_fast {
+            actions.push(Action::Forward(1));
+            actions.push(Action::TurnRight);
+            actions.push(Action::Forward(1));
+        }
+        //B状态
+        else if self.is_reverse {
+            actions.push(Action::TurnLeft);
+            actions.push(Action::Forward(-1));
+        }
+        //Normal状态
+        else {
+            actions.push(Action::TurnRight);
+            actions.push(Action::Forward(1));
+        }
+
+        actions
     }
-    
+
     fn be_reverse(&mut self) {
         self.is_reverse = !self.is_reverse;
     }
