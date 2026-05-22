@@ -9,38 +9,15 @@ pub struct BusState {
 
 impl Assembler for BusState {
     fn move_assemble(&self) -> Vec<Action> {
-        let mut actions = Vec::new();
-        actions.push(Action::Forward(if self.is_reverse { -1 } else { 1 }));
-        if self.is_fast {
-            actions.push(Action::Forward(if self.is_reverse { -1 } else { 1 }));
-        }
-        actions
+        todo!()
     }
 
     fn turn_left_assemble(&self) -> Vec<Action> {
-        let mut actions = Vec::new();
-        if self.is_fast {
-            actions.push(Action::Forward(if self.is_reverse { -1 } else { 1 }));
-        }
-        actions.push(if self.is_reverse {
-            Action::TurnRight
-        } else {
-            Action::TurnLeft
-        });
-        actions
+        todo!()
     }
 
     fn turn_right_assemble(&self) -> Vec<Action> {
-        let mut actions = Vec::new();
-        if self.is_fast {
-            actions.push(Action::Forward(if self.is_reverse { -1 } else { 1 }));
-        }
-        actions.push(if self.is_reverse {
-            Action::TurnLeft
-        } else {
-            Action::TurnRight
-        });
-        actions
+        todo!()
     }
 
     fn be_reverse(&mut self) {
