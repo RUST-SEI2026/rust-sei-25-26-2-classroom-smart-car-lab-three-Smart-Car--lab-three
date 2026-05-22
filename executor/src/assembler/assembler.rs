@@ -1,6 +1,6 @@
-use crate::action::Action;
+use crate::Action;
 
-pub(crate) trait Assembler {
+pub trait Assembler {
     fn assemble(&self, cmd: char) -> Vec<Action>{
         match cmd {
             'M' => self.move_assemble(),

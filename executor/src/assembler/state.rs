@@ -1,22 +1,22 @@
-use crate::action::Action;
-use crate::assembler::Assembler;
+use crate::Action;
+use crate::Assembler;
 
 #[derive(Default, Copy, Clone)]
-pub(crate) struct State {
+pub struct State {
     is_reverse: bool,
     is_fast: bool,
 }
 
 impl State {
-    pub(crate) fn be_reverse(&mut self) {
+    pub fn be_reverse(&mut self) {
         self.is_reverse = !self.is_reverse;
     }
 
-    pub(crate) fn be_fast(&mut self) {
+    pub fn be_fast(&mut self) {
         self.is_fast = !self.is_fast;
     }
     #[allow(dead_code)]
-    pub(crate) fn assemble(&self, cmd: char) -> Vec<Action> {
+    pub fn assemble(&self, cmd: char) -> Vec<Action> {
         match cmd {
             'M' => self.move_assemble(),
             'L' => self.turn_left_assemble(),

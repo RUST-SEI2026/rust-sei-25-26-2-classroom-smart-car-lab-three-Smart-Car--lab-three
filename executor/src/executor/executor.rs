@@ -1,5 +1,4 @@
-use super::state::State;
-use crate::{Pose, assembler::Assembler};
+use crate::{Pose, Assembler, State};
 
 pub struct Executor {
     pub(crate) pose: Pose,
