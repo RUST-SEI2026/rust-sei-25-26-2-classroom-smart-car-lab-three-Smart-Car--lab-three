@@ -1,16 +1,15 @@
-use super::state::State;
-use crate::Pose;
+use crate::{Pose, Assembler, State};
 
 pub struct Executor {
-    pose: Pose,
-    state: State,
+    pub(crate) pose: Pose,
+    pub(crate) state: Box<dyn Assembler>,
 }
 
 impl Executor {
     pub fn with_pose(pose: Pose) -> Self {
         Executor {
             pose,
-            state: State::default(),
+            state: Box::new(State::default()),
         }
     }
 
@@ -20,8 +19,8 @@ impl Executor {
                 'B' => self.state.be_reverse(),
                 'F' => self.state.be_fast(),
                 _ => {
-                    let astions = self.state.assemble(cmd);
-                    for action in astions {
+                    let actions = self.state.assemble(cmd);
+                    for action in actions {
                         action.perform(&mut self.pose)
                     }
                 }
